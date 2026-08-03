@@ -1,0 +1,31 @@
+# Copyright (C) 2026 SRKP Team
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: SRKP Role Based Admin Menu 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/srkp-role-based-admin-menu\n"
+"POT-Creation-Date: 2026-07-26 08:00+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"PO-Revision-Date: 2026-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: srkp-role-based-admin-menu\n"
+
+#. Plugin Name of the plugin
+msgid "SRKP Role Based Admin Menu"
+msgstr ""
+
+#. Plugin URI of the plugin
+msgid "https://wordpress.org/plugins/srkp-role-based-admin-menu/"
+msgstr ""
+
+#. Description of the plugin
+msgid "Control and customize WordPress admin menu and submenu visibility dynamically for each user role with role-based access rules."
+msgstr ""
+
+#. Author of the plugin
+msgid "SRKP Team"
+msgstr ""
