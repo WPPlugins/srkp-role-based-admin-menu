@@ -30,6 +30,11 @@ class Srkp_Role_Based_Admin_Menu_Deactivator {
 	public static function deactivate() {
 		// Clean up any transient cache if needed.
 		delete_transient( 'srkp_rbam_cached_menu_structure' );
+		delete_transient( 'srkp_rbam_ip_sec_stats' );
+
+		// Clear IP Security scheduled cron events.
+		wp_clear_scheduled_hook( 'srkp_rbam_geoip_update_cron' );
+		wp_clear_scheduled_hook( 'srkp_rbam_ip_maintenance_cron' );
 	}
 
 }

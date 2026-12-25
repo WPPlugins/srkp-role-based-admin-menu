@@ -81,6 +81,16 @@ class Srkp_Role_Based_Admin_Menu {
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-srkp-role-based-admin-menu-admin.php';
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'public/class-srkp-role-based-admin-menu-public.php';
 
+		// IP Security & Geo-Blocking module.
+		$ip_sec_dir = plugin_dir_path( dirname( __FILE__ ) ) . 'includes/ip-security/';
+		require_once $ip_sec_dir . 'class-srkp-rbam-ip-utils.php';
+		require_once $ip_sec_dir . 'class-srkp-rbam-mmdb-reader.php';
+		require_once $ip_sec_dir . 'class-srkp-rbam-geo-data.php';
+		require_once $ip_sec_dir . 'class-srkp-rbam-ip-security-db.php';
+		require_once $ip_sec_dir . 'class-srkp-rbam-geoip.php';
+		require_once $ip_sec_dir . 'class-srkp-rbam-ip-security-engine.php';
+		require_once $ip_sec_dir . 'class-srkp-rbam-ip-security-admin.php';
+
 		$this->loader = new Srkp_Role_Based_Admin_Menu_Loader();
 	}
 
@@ -120,6 +130,33 @@ class Srkp_Role_Based_Admin_Menu {
 		// AJAX handlers for saving & resetting menu rules asynchronously
 		$this->loader->add_action( 'wp_ajax_srkp_rbam_save_rules', $plugin_admin, 'ajax_save_rules' );
 		$this->loader->add_action( 'wp_ajax_srkp_rbam_reset_rules', $plugin_admin, 'ajax_reset_rules' );
+
+		// IP Security database upgrade check, multisite init, request engine, and admin dashboard.
+		$this->loader->add_action( 'plugins_loaded', 'Srkp_RBAM_IP_Security_DB', 'maybe_upgrade' );
+		$this->loader->add_action( 'wp_initialize_site', $this, 'on_initialize_multisite_blog', 10, 1 );
+
+		Srkp_RBAM_IP_Security_Engine::register_hooks();
+
+		if ( is_admin() ) {
+			$ip_security_admin = new Srkp_RBAM_IP_Security_Admin( $this->get_plugin_name(), $this->get_version() );
+			$ip_security_admin->register_hooks();
+		}
+	}
+
+	/**
+	 * Install IP Security DB tables automatically when a new multisite blog is created.
+	 *
+	 * @param WP_Site $new_site Newly initialized site object.
+	 */
+	public function on_initialize_multisite_blog( $new_site ) {
+		if ( ! function_exists( 'is_plugin_active_for_network' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		}
+		if ( is_plugin_active_for_network( SRKP_RBAM_BASENAME ) && isset( $new_site->blog_id ) ) {
+			switch_to_blog( (int) $new_site->blog_id );
+			Srkp_RBAM_IP_Security_DB::install();
+			restore_current_blog();
+		}
 	}
 
 	/**

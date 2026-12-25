@@ -4,7 +4,7 @@ Donate link: https://github.com/keshavsharma262001-ops
 Tags: admin menu, role menu, hide admin menu, role access, menu editor
 Requires at least: 5.8
 Tested up to: 7.0
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -54,6 +54,18 @@ Yes! When `Block Direct URL Access` is enabled in Global Settings, users attempt
 
 == Changelog ==
 
+= 1.1.0 =
+* Added Advanced IP Security & Geo-Blocking module under SRKP Role Menu -> IP Security.
+* Added Country Blocking with searchable multi-select dropdown and flags.
+* Added City Blocking with dynamic city loader and custom city support.
+* Added Advanced IP Whitelist (IPv4, IPv6, CIDR, ranges, country/city exceptions) that overrides country and city blocking.
+* Added IP Address Blocking and IP Range/CIDR Blocking with permanent & temporary expiration.
+* Implemented exact 8-step rule priority evaluation engine with administrator lockout protection.
+* Integrated pure-PHP MaxMind GeoLite2 (.mmdb) reader, 2-tier lookup cache, auto-update cron, and manual upload.
+* Added Security Activity Logs with search, filters, pagination, clear option, and CSV export.
+* Added customizable Access Denied page and trusted reverse-proxy configuration.
+* Added emergency disable controls and wp-config constant override (SRKP_RBAM_DISABLE_IP_SECURITY).
+
 = 1.0.0 =
 * Initial public release on WordPress.org.
 * Feature: Role-based menu and submenu hiding logic.
@@ -62,6 +74,9 @@ Yes! When `Block Direct URL Access` is enabled in Global Settings, users attempt
 * Feature: Administrator safety guard.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+Adds the optional Advanced IP Security & Geo-Blocking module. All existing role-based admin menu rules and settings are preserved; IP Security starts paused until enabled in settings.
 
 = 1.0.0 =
 Initial release. No upgrade required.

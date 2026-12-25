@@ -16,7 +16,7 @@
  * Plugin Name:       SRKP Role Based Admin Menu
  * Plugin URI:        https://wordpress.org/plugins/srkp-role-based-admin-menu/
  * Description:       Control and customize WordPress admin menu and submenu visibility dynamically for each user role with role-based access rules.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Author:            SRKP Team
  * Author URI:        https://github.com/keshavsharma262001-ops
  * License:           GPL-2.0-or-later
@@ -35,7 +35,7 @@ if ( ! defined( 'WPINC' ) ) {
 /**
  * Current plugin version.
  */
-define( 'SRKP_RBAM_VERSION', '1.0.0' );
+define( 'SRKP_RBAM_VERSION', '1.1.0' );
 define( 'SRKP_RBAM_PATH', plugin_dir_path( __FILE__ ) );
 define( 'SRKP_RBAM_URL', plugin_dir_url( __FILE__ ) );
 define( 'SRKP_RBAM_BASENAME', plugin_basename( __FILE__ ) );
@@ -43,9 +43,9 @@ define( 'SRKP_RBAM_BASENAME', plugin_basename( __FILE__ ) );
 /**
  * Code that runs during plugin activation.
  */
-function srkp_role_based_admin_menu_activate() {
+function srkp_role_based_admin_menu_activate( $network_wide = false ) {
 	require_once SRKP_RBAM_PATH . 'includes/class-srkp-role-based-admin-menu-activator.php';
-	Srkp_Role_Based_Admin_Menu_Activator::activate();
+	Srkp_Role_Based_Admin_Menu_Activator::activate( $network_wide );
 }
 
 /**

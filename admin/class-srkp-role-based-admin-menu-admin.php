@@ -437,8 +437,8 @@ class Srkp_Role_Based_Admin_Menu_Admin {
 		// Remove Parent Menus
 		global $menu;
 		foreach ( array_unique( $all_hidden_parents ) as $parent_slug ) {
-			// Safety Guard: Never hide SRKP Role Menu page from Administrator so they can never lock out
-			if ( 'srkp-role-based-admin-menu' === $parent_slug && in_array( 'administrator', $user_roles, true ) ) {
+			// Safety Guard: Never hide SRKP Role Menu or IP Security pages from Administrator so they can never lock out
+			if ( in_array( $parent_slug, array( 'srkp-role-based-admin-menu', 'srkp-rbam-ip-security' ), true ) && in_array( 'administrator', $user_roles, true ) ) {
 				continue;
 			}
 
@@ -481,7 +481,7 @@ class Srkp_Role_Based_Admin_Menu_Admin {
 				$parent_slug = $parts[0];
 				$sub_slug    = $parts[1];
 
-				if ( 'srkp-role-based-admin-menu' === $sub_slug && in_array( 'administrator', $user_roles, true ) ) {
+				if ( in_array( $sub_slug, array( 'srkp-role-based-admin-menu', 'srkp-rbam-ip-security' ), true ) && in_array( 'administrator', $user_roles, true ) ) {
 					continue;
 				}
 
@@ -641,8 +641,8 @@ class Srkp_Role_Based_Admin_Menu_Admin {
 			return;
 		}
 
-		// Always protect SRKP plugin page, index/profile/login from lockouts
-		if ( 'srkp-role-based-admin-menu' === $current_page || in_array( $current_page, array( 'index.php', 'profile.php', 'wp-login.php' ), true ) ) {
+		// Always protect SRKP plugin pages, index/profile/login from lockouts
+		if ( in_array( $current_page, array( 'srkp-role-based-admin-menu', 'srkp-rbam-ip-security', 'index.php', 'profile.php', 'wp-login.php' ), true ) ) {
 			return;
 		}
 
@@ -653,7 +653,7 @@ class Srkp_Role_Based_Admin_Menu_Admin {
 
 				// Check parent hidden matches
 				foreach ( $hidden_parents as $parent_slug ) {
-					if ( 'srkp-role-based-admin-menu' === $parent_slug && in_array( 'administrator', $user_roles, true ) ) {
+					if ( in_array( $parent_slug, array( 'srkp-role-based-admin-menu', 'srkp-rbam-ip-security' ), true ) && in_array( 'administrator', $user_roles, true ) ) {
 						continue;
 					}
 					if ( $this->is_slug_matching_current_request( $parent_slug ) ) {
@@ -667,7 +667,7 @@ class Srkp_Role_Based_Admin_Menu_Admin {
 					if ( count( $parts ) === 2 ) {
 						$sub_slug = $parts[1];
 
-						if ( 'srkp-role-based-admin-menu' === $sub_slug && in_array( 'administrator', $user_roles, true ) ) {
+						if ( in_array( $sub_slug, array( 'srkp-role-based-admin-menu', 'srkp-rbam-ip-security' ), true ) && in_array( 'administrator', $user_roles, true ) ) {
 							continue;
 						}
 

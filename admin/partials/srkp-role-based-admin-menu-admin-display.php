@@ -39,7 +39,11 @@ $srkp_rbam_role_hidden_submenus = isset( $srkp_rbam_rules[ $srkp_rbam_selected_r
 				<p class="srkp-rbam-subtitle"><?php esc_html_e( 'Customize WordPress Admin Menu visibility for each user role easily.', 'srkp-role-based-admin-menu' ); ?></p>
 			</div>
 		</div>
-		<div class="srkp-rbam-version-badge">
+		<div class="srkp-rbam-version-badge" style="display:flex;align-items:center;gap:10px;">
+			<a href="<?php echo esc_url( admin_url( 'admin.php?page=srkp-rbam-ip-security' ) ); ?>" class="button" style="background:rgba(255,255,255,0.16);border-color:rgba(255,255,255,0.28);color:#ffffff;font-weight:600;display:inline-flex;align-items:center;gap:6px;">
+				<span class="dashicons dashicons-shield-alt" style="font-size:16px;width:16px;height:16px;"></span>
+				<?php esc_html_e( 'IP Security', 'srkp-role-based-admin-menu' ); ?>
+			</a>
 			<span>v<?php echo esc_html( SRKP_RBAM_VERSION ); ?></span>
 		</div>
 	</div>
